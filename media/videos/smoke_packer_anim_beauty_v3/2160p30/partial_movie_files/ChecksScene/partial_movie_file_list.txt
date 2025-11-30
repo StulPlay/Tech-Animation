@@ -1,0 +1,12 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/2876435831_451342227_223132457.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_2297347322_43392538.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_2873690785_3633373089.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_152935140_3496776083.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_1901037065_108808850.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_1985109552_3106625183.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_2011236967_432241149.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_1985109552_3089124344.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_3374010822_2092916219.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_418910278_3509334921.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/ChecksScene/3941730072_2574473371_298476851.mp4'

@@ -1,0 +1,7 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/OriginalProgramScene/1185818338_3242268155_223132457.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/OriginalProgramScene/624642324_3111641818_3327709462.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/OriginalProgramScene/624642324_2852653799_730242139.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/OriginalProgramScene/624642324_1797240576_2311219064.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/OriginalProgramScene/624642324_1534848086_600809589.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/OriginalProgramScene/624642324_1432596116_1554508486.mp4'

@@ -1,0 +1,7 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/PackingTransformationScene/2876435831_2482567151_223132457.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/PackingTransformationScene/3941730072_3526725321_1306609434.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/PackingTransformationScene/3941730072_215346447_351593215.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/PackingTransformationScene/3941730072_3585897460_912996707.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/PackingTransformationScene/3941730072_840071737_1315802692.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/PackingTransformationScene/3941730072_2574473371_3371911619.mp4'

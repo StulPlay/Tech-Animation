@@ -1,0 +1,7 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/TransferEntryScene/2876435831_4244808776_223132457.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/TransferEntryScene/3941730072_3394400197_4206908820.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/TransferEntryScene/3941730072_1567074929_3544835512.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/TransferEntryScene/3941730072_2778494030_205151255.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/TransferEntryScene/3941730072_1673647474_4117538652.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty_v3/2160p30/partial_movie_files/TransferEntryScene/3941730072_95173422_2750342893.mp4'

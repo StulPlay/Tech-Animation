@@ -1,0 +1,12 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/1185818338_2037951170_223132457.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_2578414442_563988997.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_3753482974_3724568618.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_2869023371_4182677201.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_300438041_1974629659.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_4268574357_3797839924.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_3037987173_2433762384.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_1168899413_2302087596.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_3663121592_947063035.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_4086167288_2146628877.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_nolatex/480p15/partial_movie_files/PackingTransformationScene/624642324_2574473371_1399995263.mp4'

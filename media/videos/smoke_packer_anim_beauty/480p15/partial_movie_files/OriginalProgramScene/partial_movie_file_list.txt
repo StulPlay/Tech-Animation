@@ -1,0 +1,10 @@
+# This file is used internally by FFMPEG.
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/3669452388_2354535021_223132457.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_1196504910_2500500836.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_1089128088_1103193131.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_2075825669_2723582916.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_3697964699_441553571.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_4078463462_1237733236.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_1035307737_4096816465.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_4183062132_1429319499.mp4'
+file 'file:C:/Users/serst/PycharmProjects/LearnPython/.venv/media/videos/smoke_packer_anim_beauty/480p15/partial_movie_files/OriginalProgramScene/2068391993_1105215870_875842923.mp4'

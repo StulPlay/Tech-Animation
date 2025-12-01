@@ -209,28 +209,63 @@ class UPXIntro(Scene):
             icon.move_to(bt.get_center() + UP * 0.03)
             pack_icons.add(icon)
 
+        # === прогресс-бар только на время квадратиков ===
+        progress_bg = RoundedRectangle(
+            width=4.0,
+            height=0.12,
+            corner_radius=0.06,
+            stroke_color="#505874",
+            fill_color="#20263a",
+            fill_opacity=1.0,
+            stroke_width=2,
+        )
+        progress_bg.next_to(mid_box, UP, buff=0.75)
+
+        progress_fill = Rectangle(
+            width=0.001,  # старт почти с нуля
+            height=0.08,
+            stroke_color=MID_STROKE,
+            fill_color=MID_STROKE,
+            fill_opacity=1.0,
+            stroke_width=0,
+        )
+        progress_fill.move_to(progress_bg.get_left() + RIGHT * (progress_fill.width / 2))
+
+        # появление бара и квадратиков + плавный прогресс 0 -> 30%
+        self.play(
+            Create(progress_bg, run_time=0.3),
+            FadeIn(progress_fill, run_time=0.3),
+        )
         self.play(
             LaggedStart(
                 *[FadeIn(ic) for ic in pack_icons],
                 lag_ratio=0.01,
-                run_time=2.0
-            )
+            ),
+            progress_fill.animate
+                .stretch_to_fit_width(progress_bg.width * 0.3)
+                .align_to(progress_bg, LEFT),
+            run_time=2.0
         )
-        self.wait(0.5)
+        self.wait(0.3)
 
-        #Центр блока "UPX Упаковщик"
+        # Центр блока "UPX Упаковщик"
         upx_center = mid_box.get_center()
 
-        # Поочередный полёт всех квадратиков в упаковщик + смена цвета на оранжевый
-        for icon in pack_icons:
+        # Поочередный полёт квадратиков в упаковщик + плавный рост прогресса 30% -> 70%
+        n_icons = len(pack_icons)
+        for i, icon in enumerate(pack_icons):
+            frac = 0.3 + 0.4 * (i + 1) / n_icons  # от 0.3 до 0.7
             self.play(
                 icon.animate
-                    .move_to(upx_center)
-                    .set_fill(MID_STROKE, 1.0)    # оранжевая заливка
-                    .set_stroke(MID_STROKE, 2.5), # оранжевая рамка
+                .move_to(upx_center)
+                .set_fill(MID_STROKE, 1.0)
+                .set_stroke(MID_STROKE, 2.5),
+                progress_fill.animate
+                .stretch_to_fit_width(progress_bg.width * frac)
+                .align_to(progress_bg, LEFT),
                 run_time=0.05
             )
-        self.wait(1.0)
+        self.wait(0.4)
 
         # === ИЗ УПАКОВЩИКА В UPX1: формируем 2 строки ===
 
@@ -266,10 +301,15 @@ class UPXIntro(Scene):
         icons_for_upx1 = pack_icons[:len(flat_bytes)]
 
         # 1) Оранжевые квадраты вылетают из упаковщика и раскладываются в 2 строки в UPX1
-        for icon, pos in zip(icons_for_upx1, target_positions):
+        m_icons = len(icons_for_upx1)
+        for j, (icon, pos) in enumerate(zip(icons_for_upx1, target_positions)):
             icon.set_z_index(5)  # второй слой, поверх всего
+            frac = 0.7 + 0.3 * (j + 1) / m_icons  # от 0.7 до 1.0
             self.play(
                 icon.animate.move_to(pos),
+                progress_fill.animate
+                .stretch_to_fit_width(progress_bg.width * frac)
+                .align_to(progress_bg, LEFT),
                 run_time=0.08,
             )
 
@@ -290,8 +330,10 @@ class UPXIntro(Scene):
             )
         )
 
-        # 3) Все квадраты исчезают, остаются только числа
-        self.play(FadeOut(pack_icons, run_time=0.4))
+        # 3) Все квадраты исчезают, остаются только числа, прогресс уже на 100%
+        self.play(
+            FadeOut(pack_icons, progress_bg, progress_fill, run_time=0.4)
+        )
         self.wait(0.6)
 
         # 4) Под двумя строками в UPX1 появляется нужная картинка
@@ -386,3 +428,343 @@ class UPXIntro(Scene):
         self.play(FadeIn(upx2_header, run_time=0.6))
 
         self.wait(0.8)
+
+
+class UPXRightFinal(Scene):
+    def construct(self):
+        self.camera.background_color = BG
+
+        # Только правый большой блок
+        right = frame(4, 6.0, RIGHT_STROKE, "Упакованное приложение")
+        right.move_to(DOWN * 0.1)
+        right_box = right[0]
+        right_title = right[1]
+
+        # Появление рамки и заголовка
+        self.play(Create(right_box, run_time=T_MED),
+                  FadeIn(right_title, run_time=T_MED))
+        self.wait(0.3)
+
+        # ---------- UPX0 ----------
+
+        upx0_rect = RoundedRectangle(
+            width=3, height=1.1, corner_radius=0.15,
+            stroke_color="#b8b9c9", fill_color="#1a2136", fill_opacity=1
+        )
+
+        upx0_bytes_text = Text(
+            "?? " * 8,
+            font_size=HEX_FS,
+            color=TEXT_COLOR,
+            font="Consolas"
+        )
+        upx0_bytes_text.scale_to_fit_width(upx0_rect.width * 0.9)
+        upx0_bytes_text.move_to(upx0_rect.get_center())
+
+        upx0_header_line1 = Text(
+            "UPX0",
+            font_size=LABEL_FS,
+            color=TEXT_COLOR,
+        )
+        upx0_header_line2 = Text(
+            "неинициализированные данные",
+            font_size=SMALL_FS,
+            color=TEXT_COLOR,
+        )
+        upx0_header = VGroup(upx0_header_line1, upx0_header_line2).arrange(
+            DOWN, buff=0.05, center=True
+        )
+        upx0_header.next_to(upx0_rect, UP, buff=0.15)
+
+        upx0_group = VGroup(upx0_rect, upx0_bytes_text, upx0_header)
+
+        # ---------- UPX1 ----------
+
+        upx1_rect = RoundedRectangle(
+            width=3, height=2, corner_radius=0.15,
+            stroke_color="#9be0d3", fill_color="#142429", fill_opacity=1
+        )
+
+        # подпись UPX1 над блоком
+        upx1_label = Text(
+            "UPX1",
+            font_size=LABEL_FS,
+            color=TEXT_COLOR,
+        )
+        upx1_label.next_to(upx1_rect, UP, buff=0.05)
+
+        # Две строки hex (те же, что были первыми в .text)
+        upx1_hex_str = (
+            "7A 1F C3 8E 42 AD 91 6B\n"
+            "F4 3C 57 02 D9 A1 6E B7"
+        )
+
+        # --- разбиваем на отдельные байты внутри UPX1 ---
+        lines2 = upx1_hex_str.strip().splitlines()
+        rows2 = len(lines2)  # 2 строки
+        cols2 = max(len(l.split()) for l in lines2)  # 8 байт
+
+        margin_x2 = 0.2
+        margin_y2 = 0.3
+
+        cell_w2 = (upx1_rect.width - 2 * margin_x2) / cols2
+        height_for_rows2 = upx1_rect.height * 0.55
+        cell_h2 = (height_for_rows2 - 2 * margin_y2) / rows2
+
+        ul2 = upx1_rect.get_corner(UL)
+        row_spacing_k2 = 1.2
+
+        upx1_bytes_texts = VGroup()
+        for r, line in enumerate(lines2):
+            for c, byte in enumerate(line.split()):
+                t = Text(byte, font_size=HEX_FS, color=TEXT_COLOR, font="Consolas")
+                if t.width > cell_w2 * 0.9:
+                    t.scale_to_fit_width(cell_w2 * 0.9)
+
+                x2 = ul2[0] + margin_x2 + cell_w2 * (c + 0.5)
+                y2 = ul2[1] - margin_y2 - cell_h2 * (r + 0.5) * row_spacing_k2
+                t.move_to([x2, y2, 0])
+
+                upx1_bytes_texts.add(t)
+
+        img_upx1 = ImageMobject("UPX0.png")
+        img_upx1.scale_to_fit_width(upx1_rect.width * 0.9)
+        img_upx1.move_to(upx1_rect.get_center() + DOWN * 0.4)
+
+        upx1_group = Group(upx1_rect, upx1_bytes_texts, img_upx1, upx1_label)
+
+        # ---------- UPX2 ----------
+
+        upx2_rect = RoundedRectangle(
+            width=3, height=1.1, corner_radius=0.15,
+            stroke_color="#ffc27a", fill_color="#2a1f12", fill_opacity=1
+        )
+
+        upx2_header = Text(
+            "UPX2",
+            font_size=LABEL_FS,
+            color=TEXT_COLOR,
+        )
+        upx2_header.next_to(upx2_rect, UP, buff=0.05)
+
+        img_upx2 = ImageMobject("UPX2.png")
+        img_upx2.scale_to_fit_width(upx2_rect.width * 0.9)
+        img_upx2.move_to(upx2_rect.get_center() + DOWN * 0.02)
+
+        upx2_group = Group(upx2_rect, upx2_header, img_upx2)
+
+        # ---------- Располагаем UPX0 / UPX1 / UPX2 внутри правого блока ----------
+
+        col = Group(upx0_group, upx1_group, upx2_group).arrange(DOWN, buff=0.2)
+        col.move_to(right_box.get_center() + DOWN * 0.05)
+
+        # Анимация появления содержимого
+        self.play(
+            LaggedStart(
+                Create(upx0_rect), FadeIn(upx0_header), Write(upx0_bytes_text),
+                Create(upx1_rect), Write(upx1_label), Write(upx1_bytes_texts), FadeIn(img_upx1),
+                Create(upx2_rect), FadeIn(upx2_header), FadeIn(img_upx2),
+                lag_ratio=0.15,
+                run_time=3.0
+            )
+        )
+        self.wait(1.5)
+
+        # ----- стрелка к UPX1 -----
+
+        # правая точка, откуда будет начинаться стрелка
+        start_point = upx1_rect.get_right() + RIGHT * 1.0
+
+        # точка, куда стрелка указывает — в центр правой грани UPX1
+        end_point = upx1_rect.get_right() + LEFT * -0.05
+
+        arrow_to_upx1 = Arrow(
+            start=start_point,
+            end=end_point,
+            buff=0,
+            stroke_width=6,
+            color=WHITE
+        )
+
+        self.play(Create(arrow_to_upx1, run_time=0.8))
+        self.wait(0.4)
+
+        # --- 1) Вопросики в UPX0 исчезают ---
+        self.play(FadeOut(upx0_bytes_text, run_time=0.6))
+        self.wait(0.2)
+
+        # --- 2) Используем уже существующую картинку внутри UPX1 ---
+        # img_upx1 уже создан выше:
+        # img_upx1 = ImageMobject("UPX0.png")
+        # поэтому просто берём её центр
+        center = img_upx1.get_center()
+
+        # --- 3) Красная точка по петле + байты из UPX1 в центр картинки ---
+
+        # Прямоугольная траектория над центральной частью картинки
+        p0 = center + RIGHT * 0.3 + DOWN * 0.1
+        p1 = center + RIGHT * 0.55 + DOWN * 0.1
+        p2 = center + RIGHT * 0.55 + UP * 0.35
+        p3 = center + LEFT * 0.15 + UP * 0.35
+        p4 = center + LEFT * 0.15 + DOWN * 0.1
+        p5 = center + RIGHT * 0.3 + DOWN * 0.1
+
+
+        loop_path = VMobject()
+        loop_path.set_points_as_corners([p0, p1, p2, p3, p4, p5])
+        loop_path.set_stroke(color=WHITE, width=6)
+
+        # Если не хочешь рисовать сам путь (т.к. стрелка уже на картинке),
+        # можно не добавлять его на сцену, он всё равно будет траекторией.
+        # self.add(loop_path)
+
+        # Красная точка
+        dot = Dot(p0, color=RED, radius=0.06)
+        dot.set_z_index(5)
+        self.add(dot)
+
+        # Точка, куда "сливаются" байты из UPX1 (центр картинки)
+        bytes_target = center
+
+        # создаём копии байтов, которые будут лететь в центр
+        ghost_bytes = VGroup()
+        for bt in upx1_bytes_texts:
+            g = bt.copy()
+            g.set_z_index(4)
+            ghost_bytes.add(g)
+
+        self.add(ghost_bytes)
+
+        self.play(
+            MoveAlongPath(dot, loop_path, run_time=4.0, rate_func=linear),
+            LaggedStart(
+                *[
+                    g.animate.move_to(bytes_target).set_opacity(0.0)
+                    for g in ghost_bytes
+                ],
+                lag_ratio=0.07,
+                run_time=4.0,
+            ),
+        )
+
+        # --- 4) Из центра "выходят" байты и раскладываются в UPX0 в 2 строки ---
+
+        upx0_new_hex_str = (
+            "8B 44 1A EF 75 29 CC 93\n"
+            "D1 6F 8C 34 AA 50 12 FE"
+        )
+
+        lines0 = upx0_new_hex_str.strip().splitlines()
+        rows0 = len(lines0)  # 2 строки
+        cols0 = max(len(l.split()) for l in lines0)  # 8 байт
+
+        margin_x0 = 0.2
+        margin_y0 = 0.2
+
+        cell_w0 = (upx0_rect.width - 2 * margin_x0) / cols0
+        cell_h0 = (upx0_rect.height - 2 * margin_y0) / rows0
+
+        ul0 = upx0_rect.get_corner(UL)
+
+        # целевые позиции байтов внутри UPX0
+        target_positions0 = []
+        for r, line in enumerate(lines0):
+            for c, byte in enumerate(line.split()):
+                x0 = ul0[0] + margin_x0 + cell_w0 * (c + 0.5)
+                y0 = ul0[1] - margin_y0 - cell_h0 * (r + 0.5)
+                target_positions0.append([x0, y0, 0])
+
+        # создаём байты в центре (bytes_target) и потом разлетаемся по местам в UPX0
+        upx0_new_bytes = VGroup()
+        for byte in upx0_new_hex_str.replace("\n", " ").split():
+            t = Text(byte, font_size=HEX_FS, color=TEXT_COLOR, font="Consolas")
+            t.move_to(bytes_target)  # старт из центра картинки
+            t.set_opacity(0.0)  # сначала невидимый
+            upx0_new_bytes.add(t)
+
+        self.add(upx0_new_bytes)
+
+        # анимация: байты по очереди вылетают из центра и раскладываются в 2 строки в UPX0
+        self.play(
+            MoveAlongPath(dot, loop_path, run_time=3.0, rate_func=linear),
+            LaggedStart(
+                *[
+                    byte.animate.move_to(pos).set_opacity(1.0)
+                    for byte, pos in zip(upx0_new_bytes, target_positions0)
+                ],
+                lag_ratio=0.06,
+                run_time=3.0,
+            )
+        )
+        self.wait(0.8)
+
+        # --- После окончания второго цикла разлёта байтов ---
+
+        # 1) Красная точка пропадает
+        self.play(FadeOut(dot, run_time=0.3))
+
+        # 2) Жёлтая подсветка прямоугольника на картинке
+
+        # Создаём выделение — полупрозрачный жёлтый прямоугольник
+        highlight = Rectangle(
+            width=0.55,  # выстави правильный размер под свою картинку
+            height=0.45,  # можно подогнать позже точно
+            stroke_color=YELLOW,
+            fill_color=YELLOW,
+            fill_opacity=0.25,
+            stroke_width=4
+        )
+
+        # Позиционируем подсветку относительно img_upx1
+        # Например подсветить область посередине:
+        highlight.move_to(img_upx1.get_center() + RIGHT * 0.9 + DOWN * 0.1)
+
+        # Плавное появление подсветки
+        # сначала просто показать подсветку
+        self.play(FadeIn(highlight, run_time=0.4))
+
+        # несколько мягких пульсаций по яркости
+        for _ in range(3):
+            self.play(
+                highlight.animate.set_fill(opacity=0.6),
+                run_time=1.0,
+                rate_func=there_and_back,  # туда-обратно (0 → 1 → 0 по easing)
+            )
+        self.wait(0.5)
+
+        # --- прямоугольник пропадает ---
+        self.play(FadeOut(highlight, run_time=0.3))
+
+        # --- стрелка переезжает к блоку UPX0 ---
+
+        new_start = upx0_rect.get_right() + RIGHT * 1.0
+        new_end   = upx0_rect.get_right() + LEFT * -0.05
+
+        arrow_to_upx0 = Arrow(
+            start=new_start,
+            end=new_end,
+            buff=0,
+            stroke_width=6,
+            color=YELLOW,
+        )
+
+        self.play(Transform(arrow_to_upx1, arrow_to_upx0, run_time=1.5))
+        self.wait(0.2)
+
+        # --- подсвечиваем и пульсируем рамку UPX0 ---
+
+        # сначала чуть усилить рамку и сменить цвет
+        self.play(
+            upx0_rect.animate.set_stroke(color=YELLOW, width=6),
+            run_time=0.3,
+        )
+
+        # несколько «дыханий» рамки
+        for _ in range(3):
+            self.play(
+                upx0_rect.animate.set_stroke(width=8),
+                run_time=1.5,
+                rate_func=there_and_back,  # ширина туда-обратно
+            )
+
+        self.wait(2.4)
